@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Công cụ mã hóa và giải mã HTML Entity</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-gray-50 text-gray-800">
+
+    <header class="bg-white border-b">
+        <div class="max-w-5xl mx-auto px-5 py-5">
+            <h1 class="text-2xl font-bold text-blue-600">
+                HTML Entity Converter
+            </h1>
+            <p class="text-gray-500 text-sm mt-1">
+                Công cụ mã hóa và giải mã ký tự HTML trực tuyến
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-5 py-10">
+
+        <div class="text-center mb-8">
+            <h2 class="text-3xl font-bold mb-3">
+                Mã hóa & Giải mã HTML Entity
+            </h2>
+            <p class="text-gray-500">
+                Chuyển đổi các ký tự đặc biệt thành HTML Entity và ngược lại.
+            </p>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm border p-6">
+
+            <div class="flex flex-wrap gap-3 mb-5">
+                <button onclick="setMode('encode')" id="encodeBtn"
+                    class="px-5 py-2.5 rounded-lg bg-blue-600 text-white font-medium">
+                    Mã hóa HTML
+                </button>
+
+                <button onclick="setMode('decode')" id="decodeBtn"
+                    class="px-5 py-2.5 rounded-lg bg-gray-100 text-gray-700 font-medium">
+                    Giải mã HTML
+                </button>
+            </div>
+
+            <div class="mb-5">
+                <div class="flex justify-between items-center mb-2">
+                    <label class="font-semibold">Nội dung đầu vào</label>
+                    <span id="inputCount" class="text-sm text-gray-400">0 ký tự</span>
+                </div>
+
+                <textarea id="inputText" rows="8" placeholder="Nhập nội dung cần mã hóa hoặc giải mã..."
+                    class="w-full border rounded-lg p-4 outline-none focus:ring-2 focus:ring-blue-500 resize-y"
+                    oninput="updateCount()"></textarea>
+            </div>
+
+            <div class="flex flex-wrap gap-3 mb-6">
+                <button onclick="convertText()"
+                    class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold">
+                    Chuyển đổi ngay
+                </button>
+
+                <button onclick="clearText()" class="px-6 py-3 bg-gray-100 hover:bg-gray-200 rounded-lg font-semibold">
+                    Xóa nội dung
+                </button>
+            </div>
+
+            <div>
+                <div class="flex justify-between items-center mb-2">
+                    <label class="font-semibold">Kết quả</label>
+                    <button onclick="copyResult()" class="text-blue-600 hover:text-blue-800 font-medium text-sm">
+                        Sao chép kết quả
+                    </button>
+                </div>
+
+                <textarea id="outputText" rows="8" readonly placeholder="Kết quả sẽ hiển thị tại đây..."
+                    class="w-full border rounded-lg p-4 bg-gray-50 outline-none resize-y"></textarea>
+
+                <p id="message" class="text-sm mt-3 text-green-600"></p>
+            </div>
+
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm border p-6 mt-6">
+            <h3 class="text-lg font-bold mb-4">Ví dụ HTML Entity</h3>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="p-3">Ký tự</th>
+                            <th class="p-3">HTML Entity</th>
+                            <th class="p-3">Mô tả</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b">
+                            <td class="p-3">&lt;</td>
+                            <td class="p-3 font-mono">&amp;lt;</td>
+                            <td class="p-3">Dấu nhỏ hơn</td>
+                        </tr>
+                        <tr class="border-b">
+                            <td class="p-3">&gt;</td>
+                            <td class="p-3 font-mono">&amp;gt;</td>
+                            <td class="p-3">Dấu lớn hơn</td>
+                        </tr>
+                        <tr class="border-b">
+                            <td class="p-3">&amp;</td>
+                            <td class="p-3 font-mono">&amp;amp;</td>
+                            <td class="p-3">Dấu và</td>
+                        </tr>
+                        <tr class="border-b">
+                            <td class="p-3">"</td>
+                            <td class="p-3 font-mono">&amp;quot;</td>
+                            <td class="p-3">Dấu ngoặc kép</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3">'</td>
+                            <td class="p-3 font-mono">&amp;#39;</td>
+                            <td class="p-3">Dấu nháy đơn</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="bg-blue-50 border border-blue-100 rounded-xl p-5 mt-6">
+            <h3 class="font-bold text-blue-800 mb-2">Hướng dẫn sử dụng</h3>
+            <ol class="list-decimal pl-5 text-sm text-blue-900 space-y-2">
+                <li>Chọn chế độ mã hóa hoặc giải mã HTML.</li>
+                <li>Nhập nội dung cần chuyển đổi vào ô đầu vào.</li>
+                <li>Nhấn nút Chuyển đổi ngay.</li>
+                <li>Sao chép kết quả để sử dụng.</li>
+            </ol>
+        </div>
+
+    </main>
+
+    <footer class="text-center py-6 text-sm text-gray-500">
+        © 2026 HTML Entity Converter. Công cụ miễn phí.
+    </footer>
+
+    <script>
+        let mode = 'encode';
+
+        const inputText = document.getElementById('inputText');
+        const outputText = document.getElementById('outputText');
+        const message = document.getElementById('message');
+
+        function setMode(selectedMode) {
+            mode = selectedMode;
+
+            const encodeBtn = document.getElementById('encodeBtn');
+            const decodeBtn = document.getElementById('decodeBtn');
+
+            encodeBtn.className = mode === 'encode'
+                ? 'px-5 py-2.5 rounded-lg bg-blue-600 text-white font-medium'
+                : 'px-5 py-2.5 rounded-lg bg-gray-100 text-gray-700 font-medium';
+
+            decodeBtn.className = mode === 'decode'
+                ? 'px-5 py-2.5 rounded-lg bg-blue-600 text-white font-medium'
+                : 'px-5 py-2.5 rounded-lg bg-gray-100 text-gray-700 font-medium';
+
+            message.textContent = '';
+            outputText.value = '';
+        }
+
+        function encodeHTML(text) {
+            return text.replace(/[&<>"']/g, function (char) {
+                const entities = {
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    '"': '&quot;',
+                    "'": '&#39;'
+                };
+
+                return entities[char];
+            });
+        }
+
+        function decodeHTML(text) {
+            const textarea = document.createElement('textarea');
+            textarea.innerHTML = text;
+            return textarea.value;
+        }
+
+        function convertText() {
+            const text = inputText.value;
+
+            if (!text.trim()) {
+                message.className = 'text-sm mt-3 text-red-500';
+                message.textContent = 'Vui lòng nhập nội dung cần chuyển đổi!';
+                outputText.value = '';
+                return;
+            }
+
+            if (mode === 'encode') {
+                outputText.value = encodeHTML(text);
+            } else {
+                outputText.value = decodeHTML(text);
+            }
+
+            message.className = 'text-sm mt-3 text-green-600';
+            message.textContent = 'Chuyển đổi thành công!';
+        }
+
+        function clearText() {
+            inputText.value = '';
+            outputText.value = '';
+            message.textContent = '';
+            updateCount();
+        }
+
+        function updateCount() {
+            document.getElementById('inputCount').textContent =
+                inputText.value.length + ' ký tự';
+        }
+
+        async function copyResult() {
+            if (!outputText.value) {
+                message.className = 'text-sm mt-3 text-red-500';
+                message.textContent = 'Chưa có kết quả để sao chép!';
+                return;
+            }
+
+            try {
+                await navigator.clipboard.writeText(outputText.value);
+                message.className = 'text-sm mt-3 text-green-600';
+                message.textContent = 'Đã sao chép kết quả!';
+            } catch (error) {
+                outputText.select();
+                document.execCommand('copy');
+                message.textContent = 'Đã sao chép kết quả!';
+            }
+        }
+    </script>
+
+</body>
+
+</html>
